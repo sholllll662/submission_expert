@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "backdrop_path": "/path.jpg",
+      "genre_ids": [1, 2],
+      "id": 1,
+      "original_name": "Original Name",
+      "overview": "Overview",
+      "popularity": 1.0,
+      "poster_path": "/path.jpg",
+      "first_air_date": "2020-01-01",
+      "name": "Test",
+      "vote_average": 8.0,
+      "vote_count": 100
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "backdrop_path": "/search.jpg",
+      "genre_ids": [3, 4],
+      "id": 3,
+      "original_name": "Search Original",
+      "overview": "Search result overview",
+      "popularity": 3.2,
+      "poster_path": "/poster_search.jpg",
+      "first_air_date": "2022-01-01",
+      "name": "Search TV",
+      "vote_average": 7.0,
+      "vote_count": 120
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 1
+}
