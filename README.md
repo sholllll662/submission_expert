@@ -15,3 +15,12 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+oke kita gassss, tapi gas nya bertahap aja yaa jgn semua, supaya saya bisa mengikuti dan mengerti, kita fokus ke 5 poin berikut saja
+migrasi Provider → BLoC
+setup CI
+Firebase
+SSL
+pinning Testing
+
+    sepertinya Modularisasi tidak usah kita terapkan

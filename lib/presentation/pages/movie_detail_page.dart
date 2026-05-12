@@ -6,7 +6,6 @@ import 'package:ditonton/domain/entities/movie_detail.dart';
 import 'package:ditonton/presentation/bloc/movie_detail/movie_detail_bloc.dart';
 import 'package:ditonton/presentation/bloc/movie_detail/movie_detail_event.dart';
 import 'package:ditonton/presentation/bloc/movie_detail/movie_detail_state.dart';
-// import 'package:ditonton/presentation/provider/movie_detail_notifier.dart';
 import 'package:ditonton/common/state_enum.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,7 +26,8 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() {
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<MovieDetailBloc>()
         ..add(FetchMovieDetail(widget.id))
         ..add(LoadWatchlistStatus(widget.id));
