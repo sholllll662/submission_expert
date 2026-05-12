@@ -51,7 +51,7 @@ import 'package:ditonton/presentation/bloc/movie_list/movie_list_bloc.dart';
 final locator = GetIt.instance;
 
 void init() {
-  // provider
+  // bloc
   locator.registerFactory(
     () => MovieListBloc(
       getNowPlayingMovies: locator(),
@@ -94,25 +94,6 @@ void init() {
   locator.registerFactory(() => PopularTvBloc(locator()));
   locator.registerFactory(() => TopRatedTvBloc(locator()));
   locator.registerFactory(() => WatchlistTvBloc(locator()));
-  locator.registerFactory(
-    () => TvListNotifier(
-      getOnAirTv: locator(),
-      getPopularTv: locator(),
-      getTopRatedTv: locator(),
-    ),
-  );
-
-  locator.registerFactory(
-    () => TvDetailNotifier(
-      getTvDetail: locator(),
-      getTvRecommendations: locator(),
-      getWatchlistStatusTv: locator(),
-      saveWatchlistTv: locator(),
-      removeWatchlistTv: locator(),
-    ),
-  );
-
-  locator.registerFactory(() => WatchlistTvNotifier(getWatchlistTv: locator()));
 
   // use case
   locator.registerLazySingleton(() => GetNowPlayingMovies(locator()));
@@ -138,7 +119,6 @@ void init() {
   locator.registerLazySingleton(() => RemoveWatchlistTv(locator()));
 
   locator.registerLazySingleton(() => SearchTv(locator()));
-  locator.registerFactory(() => TvSearchNotifier(searchTv: locator()));
   // repository
   locator.registerLazySingleton<MovieRepository>(
     () => MovieRepositoryImpl(
