@@ -1,26 +1,53 @@
-# submission_flutter_expert
+# Submission Flutter Expert
 
-A new Flutter project.
+[![CI](https://github.com/sholllll662/submission_expert/actions/workflows/ci.yml/badge.svg)](https://github.com/sholllll662/submission_expert/actions/workflows/ci.yml)
 
-## Getting Started
+Submission final untuk kelas Dicoding **Menjadi Flutter Developer Expert**.
 
-This project is a starting point for a Flutter application.
+## Fitur Utama
 
-A few resources to get you started if this is your first Flutter project:
+- Menampilkan daftar film: now playing, popular, dan top rated.
+- Menampilkan daftar TV series: on the air, popular, dan top rated.
+- Menampilkan detail movie dan TV series beserta recommendation.
+- Mendukung pencarian movie dan TV series.
+- Menyimpan watchlist movie dan TV series.
+- Menggunakan state management `flutter_bloc`.
+- Menjalankan pengujian otomatis dengan GitHub Actions.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tech Stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter
+- `flutter_bloc`
+- `get_it`
+- `http`
+- `sqflite`
+- `cached_network_image`
 
-oke kita gassss, tapi gas nya bertahap aja yaa jgn semua, supaya saya bisa mengikuti dan mengerti, kita fokus ke 5 poin berikut saja
-migrasi Provider → BLoC
-setup CI
-Firebase
-SSL
-pinning Testing
+## Continuous Integration
 
-    sepertinya Modularisasi tidak usah kita terapkan
+Project ini memakai **GitHub Actions** untuk menjalankan pipeline berikut:
+
+- `flutter pub get`
+- `flutter analyze`
+- `flutter test`
+
+Workflow akan berjalan otomatis setiap ada `push` dan `pull_request` ke branch `main` atau `master`.
+
+## Repository
+
+Repository publik:
+
+- https://github.com/sholllll662/submission_expert
+
+## Menjalankan Project
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Menjalankan Test
+
+```bash
+flutter test
+```

@@ -6,7 +6,6 @@ import 'package:ditonton/presentation/bloc/watchlist_tv/watchlist_tv_state.dart'
 import 'package:ditonton/common/utils.dart';
 import 'package:ditonton/presentation/widgets/tv_card_list.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class WatchlistTvPage extends StatefulWidget {
   static const ROUTE_NAME = '/watchlist-tv';

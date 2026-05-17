@@ -8,19 +8,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockPopularMoviesBloc extends Mock implements PopularMoviesBloc {}
-
-class FakePopularMoviesState extends Fake implements PopularMoviesState {}
-
-class FakePopularMoviesEvent extends Fake implements PopularMoviesEvent {}
+class MockPopularMoviesBloc
+    extends MockBloc<PopularMoviesEvent, PopularMoviesState>
+    implements PopularMoviesBloc {}
 
 void main() {
   late MockPopularMoviesBloc mockBloc;
-
-  setUpAll(() {
-    registerFallbackValue(FakePopularMoviesState());
-    registerFallbackValue(FakePopularMoviesEvent());
-  });
 
   setUp(() {
     mockBloc = MockPopularMoviesBloc();
@@ -38,13 +31,8 @@ void main() {
   ) async {
     when(() => mockBloc.state).thenReturn(PopularMoviesLoading());
 
-    whenListen(
-      mockBloc,
-      Stream<PopularMoviesState>.fromIterable([PopularMoviesLoading()]),
-      initialState: PopularMoviesLoading(),
-    );
-
     await tester.pumpWidget(makeTestableWidget(PopularMoviesPage()));
+    await tester.pump();
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
