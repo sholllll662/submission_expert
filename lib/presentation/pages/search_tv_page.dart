@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:ditonton/common/constants.dart';
+import 'package:ditonton/common/firebase_service.dart';
 import 'package:ditonton/presentation/bloc/tv_search/tv_search_bloc.dart';
 import 'package:ditonton/presentation/bloc/tv_search/tv_search_event.dart';
 import 'package:ditonton/presentation/bloc/tv_search/tv_search_state.dart';
@@ -23,6 +26,12 @@ class SearchTvPage extends StatelessWidget {
             TextField(
               onSubmitted: (query) {
                 context.read<TvSearchBloc>().add(FetchTvSearch(query));
+                unawaited(
+                  FirebaseService.instance.logSearch(
+                    query: query,
+                    category: 'tv',
+                  ),
+                );
               },
               decoration: InputDecoration(
                 hintText: 'Search TV series',

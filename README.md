@@ -33,6 +33,17 @@ Project ini memakai **GitHub Actions** untuk menjalankan pipeline berikut:
 
 Workflow akan berjalan otomatis setiap ada `push` dan `pull_request` ke branch `main` atau `master`.
 
+## Firebase
+
+Project ini sudah disiapkan untuk integrasi:
+
+- Firebase Analytics
+- Firebase Crashlytics
+
+Panduan pemasangan file konfigurasi Firebase ada di:
+
+- [FIREBASE_SETUP.md](./FIREBASE_SETUP.md)
+
 ## Repository
 
 Repository publik:

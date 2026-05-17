@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1004110263873",
+    "project_id": "fluttersubmission",
+    "storage_bucket": "fluttersubmission.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1004110263873:android:5ad47fbaac2664558cf8c0",
+        "android_client_info": {
+          "package_name": "com.example.submission_flutter_expert"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJA7ujX-WiDAccWbSsC4ZArlE3kx2DIEM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

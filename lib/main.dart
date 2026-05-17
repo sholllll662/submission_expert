@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:ditonton/common/constants.dart';
+import 'package:ditonton/common/firebase_service.dart';
 import 'package:ditonton/common/utils.dart';
 import 'package:ditonton/presentation/bloc/movie_detail/movie_detail_bloc.dart';
 import 'package:ditonton/presentation/bloc/movie_search/movie_search_bloc.dart';
@@ -31,9 +34,11 @@ import 'package:ditonton/presentation/pages/tv_detail_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ditonton/presentation/bloc/movie_list/movie_list_bloc.dart';
 
-void main() {
-  di.init();
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await di.init();
   runApp(MyApp());
+  unawaited(FirebaseService.instance.initialize());
 }
 
 class MyApp extends StatelessWidget {
@@ -66,7 +71,11 @@ class MyApp extends StatelessWidget {
           drawerTheme: kDrawerTheme,
         ),
         home: HomeMoviePage(),
-        navigatorObservers: [routeObserver],
+        navigatorObservers: [
+          routeObserver,
+          if (FirebaseService.instance.observer != null)
+            FirebaseService.instance.observer!,
+        ],
         onGenerateRoute: (RouteSettings settings) {
           switch (settings.name) {
             case '/tv-home':
